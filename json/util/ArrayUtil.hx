@@ -2,7 +2,7 @@ package json.util;
 
 import json.JSONData;
 
-import thx.ReadonlyArray
+import thx.ReadonlyArray;
 
 class ArrayUtil
 {
