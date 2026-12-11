@@ -2,6 +2,8 @@ package json.util;
 
 import json.JSONData;
 
+import thx.ReadonlyArray
+
 class ArrayUtil
 {
 	/**
@@ -15,7 +17,7 @@ class ArrayUtil
 	{
 		return list.filter((item) ->
 		{
-			var contains = thx.Arrays.containsExact(subtract, item, thx.Dynamics.equals);
+			var contains = containsExact(subtract, item, thx.Dynamics.equals);
 			return !contains;
 		});
 	}
@@ -32,12 +34,12 @@ class ArrayUtil
 			return false;
 		for (element in a)
 		{
-			if (!thx.Arrays.containsExact(b, element, thx.Dynamics.equals))
+			if (!containsExact(b, element, thx.Dynamics.equals))
 				return false;
 		}
 		for (element in b)
 		{
-			if (!thx.Arrays.containsExact(a, element, thx.Dynamics.equals))
+			if (!containsExact(a, element, thx.Dynamics.equals))
 				return false;
 		}
 		return true;
@@ -53,8 +55,22 @@ class ArrayUtil
 	{
 		return list.filter((item) ->
 		{
-			var contains = thx.Arrays.containsExact(intersect, item, thx.Dynamics.equals);
+			var contains = containsExact(intersect, item, thx.Dynamics.equals);
 			return contains;
 		});
+	}
+
+	/**
+		Returns `true` if `element` is found in the array and it is a strict match or matched by the provided `eq` function.
+	**/
+	public static function containsExact<T>(array:ReadonlyArray<T>, element:T, ?eq:T->T->Bool):Bool {
+		if (null == eq) {
+			return array.indexOf(cast element) >= 0;
+		} else {
+			for (i in 0...array.length)
+				if (eq(array[i], element))
+					return true;
+			return false;
+		}
 	}
 }
